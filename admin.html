@@ -187,7 +187,7 @@
       </ol>
 
       <h3>채점 방법</h3>
-      <p>각 문항 응답(0~4)을 합산하여 <b>총점(0~40)</b>을 산출합니다. 역채점 문항(4·5·7·8번)은 선택지 순서를 뒤집어 제시하여 자동 반영됩니다.</p>
+      <p>각 문항 응답(0~4)을 합산하여 <b>총점(0~40)</b>을 산출합니다. 역채점 문항(4·5·7·8번)은 '매우 자주'를 0점, '전혀 없음'을 4점으로 거꾸로 계산합니다.</p>
 
       <h3>결과 등급 (5단계)</h3>
       <table class="gtable">
@@ -446,7 +446,7 @@
     for(let k=1;k<=10;k++){
       const sc=r[col('문'+k)];
       const n=(sc===''||sc==null)?null:Number(sc);
-      const ans=(n!=null && n>=0 && n<=4) ? (n+'점 · '+OPTLABELS[n]) : '무응답';
+      const ans=(n!=null && n>=0 && n<=4) ? (n+'점 · '+OPTLABELS[REVSET[k]?4-n:n]) : '무응답';
       qs+='<div class="dm-q"><span class="qn">문'+k+'.</span> '+esc(QUESTIONS[k-1])+
           (REVSET[k]?'<span class="rev">(역채점)</span>':'')+
           '<br><span class="ans">'+ans+'</span></div>';
